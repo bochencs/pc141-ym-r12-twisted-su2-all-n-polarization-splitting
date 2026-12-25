@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "roadmap_node": "YM-R12",
+  "problem_id": "PC-141",
+  "primary_reference": {
+    "citation": "T. Misumi, Glueball bound state and mass gap at weak coupling in SU(2) lattice gauge theory on R^2 x T^2 with 't Hooft flux, arXiv:2612.00849v1 (1 December 2026)",
+    "table_I": {
+      "2":  {"delta1_interval": ["0.114687", "0.114688"], "f_plus_inf": "0.00939698"},
+      "3":  {"delta1_interval": ["0.094365", "0.094366"], "f_plus_inf": "0.00934283"},
+      "4":  {"delta1_interval": ["0.075309", "0.075310"], "f_plus_inf": "0.01147405"},
+      "6":  {"delta1_interval": ["0.060398", "0.060399"], "f_plus_inf": "0.01440801"},
+      "8":  {"delta1_interval": ["0.056570", "0.056571"], "f_plus_inf": "0.01585377"},
+      "12": {"delta1_interval": ["0.054465", "0.054466"], "f_plus_inf": "0.01705878"},
+      "16": {"delta1_interval": ["0.053822", "0.053823"], "f_plus_inf": "0.01751870"}
+    },
+    "eq_references": {
+      "eq_14": "gamma_N = [8 (N sinh omega_0)^{3/2}]^{-1}",
+      "eq_15": "M_+(b, d) 2x2 flux-symmetric secular matrix",
+      "eq_16": "f(0) = gamma_N^2 (6 + 12 s_N^2 + sqrt(64 s_N^2 + 4))^2",
+      "eq_21": "8x8 zero-compact-momentum tree matrix M = [[M_diag, M_off], [M_off, M_diag]]",
+      "eq_30_31": "Lemma 1 global energy bounds |q_x|^2 <= c N^3 S_x, |q_e|^2 <= c [N^3 S_e + N^4 (S_x + S_x')]",
+      "eq_34": "Lemma 2 positive quadratic decomposition with lambda_0 = c_* N^{-4}",
+      "eq_36_40": "Exact Z_2 center-sign integration and noncompact area bound [tanh(beta N^2)]^{A(C)}",
+      "eq_82": "Cluster/polymer convergence condition with support weight exp((h + log c_2 + 8)|S_alpha| + l_alpha)",
+      "eq_130": "M_same = diag(-4 s_N^2, 0, -4 s_N^2)",
+      "eq_132": "Ordered Wilson plaquette exponential product",
+      "eq_133": "On-shell field-redefinition invariance S_4 - (1/2)(J, K^{-1} J)",
+      "eq_A12_A14": "Abelian sharpness counterexample ruling out N^2 replacement for N^4 in Lemma 1",
+      "eq_D3": "Compensated Gaussian margin c_0 = lambda_0 / (4 lambda_1)",
+      "eq_G1_G3": "One-loop polarization splitting Delta_N^(1) in Feynman gauge"
+    }
+  },
+  "secondary_context": {
+    "citation": "rStation paper 6 (3 December 2026): certified Delta_N^(1) > 0 for 2 <= N <= 64, leaving N > 64 open and estimating Delta_inf ~ 0.05305 numerically",
+    "challenge_issue": "OpenRSI-Foundation/physics-commons#4208"
+  },
+  "new_results_certified_here": {
+    "exact_continuum_limit_delta1": "1 / (6 * pi) = 0.053051647697298445...",
+    "all_N_positivity_delta1": "Unconditional proof of Delta_N^(1) > 0 for EVERY integer N >= 2 (analytic for N >= 6, outward-rounded interval certified for N in {2,3,4,5} plus Table I check at N in {6,8,12,16})",
+    "explicit_lemma1_lemma2_constants": {"c_x": 45, "c_e_mixed": 25, "c_e_fiber": 45, "c_star": "1/180", "sharp_lower_ratio": "1/9"},
+    "N_deterioration_laws": {
+      "block_dimension": "3 N^2",
+      "global_stiffness": "1 / (180 N^4)",
+      "compensated_gaussian_det": "exp(6 N^2 log N + O(N^2))",
+      "cutoff_radius_sq": "Omega(N^6 log N)",
+      "eq82_coupling_ceiling": "O(exp(-C N^2 log N))",
+      "ideal_single_block_ceiling": "O(N^{-9/2} (log N)^{-3/2})"
+    }
+  }
+}

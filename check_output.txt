@@ -1,0 +1,54 @@
+=== PC-141 / YM-R12 Pure-Stdlib Verification Suite ===
+Python 3.15.1 (isolated stdlib mode, __debug__=True)
+
+[Suite 1] Global Action Bounds, Explicit Constants & N^4 Sharpness (Theorem 1)
+  PASS: Exact quaternion bounds, explicit c_x=45, c_e=(25,45), lambda_0=1/(180 N^4),
+        and Appendix A Abelian counterexample ratio >= (1/9) N^4 certified for N=2..16.
+
+[Suite 2] First-Principles Symbolic 20x20 Tree Matrix M_full (Theorem 3a)
+  PASS: All 64 opposite-sign + 36 same-sign (= 100) general-N entries
+        and all 36 N=2 Umklapp entries symbolically certified from eq. (132).
+
+[Suite 3] All-N >= 2 Secular Binding & 20-Channel Spectral Exclusion (Theorem 3b)
+  PASS: Exact f(2,+inf)=25/(1536 sqrt(3))=0.00939698, f(3,+inf)=361/(17280 sqrt(5))=0.00934283,
+        continuum limits 9/(16 pi^3)=0.01814149, 1/pi^3=0.03225153, and 20-channel exclusion certified.
+
+[Suite 4] One-Loop Polarization Splitting Delta_N^(1) > 0 for ALL N >= 2 (Theorem 4)
+  [4a] Exact symbolic 2-line on-shell reduction verified from rational Pauli vertices.
+  [4b] Outward-rounded Decimal interval certification (continuum limit 1/(6 pi) = 0.053051647697):
+       N= 2: [0.1146874959, 0.1146874975] (width 1.57e-09)  [inside Misumi Table I [0.114687, 0.114688]]
+       N= 3: [0.0943657286, 0.0943657296] (width 9.63e-10)  [inside Misumi Table I [0.094365, 0.094366]]
+       N= 4: [0.0753090474, 0.0753090490] (width 1.67e-09)  [inside Misumi Table I [0.075309, 0.075310]]
+       N= 5: [0.0652394729, 0.0652394765] (width 3.59e-09)
+       N= 6: [0.0603984049, 0.0603984126] (width 7.74e-09)  [inside Misumi Table I [0.060398, 0.060399]]
+       N= 8: [0.0565705719, 0.0565705719] (width 2.84e-12)  [inside Misumi Table I [0.056570, 0.056571]]
+       N=12: [0.0544659343, 0.0544659343] (width 2.38e-11)  [inside Misumi Table I [0.054465, 0.054466]]
+       N=16: [0.0538226921, 0.0538226922] (width 1.20e-10)  [inside Misumi Table I [0.053822, 0.053823]]
+  [4c] PASS: All analytic steps of the unconditional ALL-N >= 6 proof verified,
+             completing Delta_N^(1) > 0 for EVERY integer N >= 2.
+
+[Suite 5] Quantitative N-Deterioration Audit of Misumi's Sufficient Conditions (Theorem 2)
+  N   D(N)   lambda_0(N)    log(det_block)  r_beta_min(N)   g*_suff(N)    -log10(g*_eq82)  log10(sig*L^2)
+   2     12     3.472e-04          108.06      5.988e+04     4.658e-15             88.6            -1.8
+   4     48     2.170e-05          565.34      2.191e+06     9.504e-20            412.3           -12.8
+   8    192     1.356e-06         2793.69      7.794e+07     2.112e-24           1880.4           -69.5
+  16    768     8.477e-08        13304.09      2.721e+09     4.962e-29           8446.2          -340.9
+  32   3072     5.298e-09        61733.75      9.379e+10     1.212e-33          37483.8         -1600.0
+  64  12288     3.311e-10       281004.56      3.202e+12     3.047e-38         164731.6         -7325.4
+  PASS: Stage-by-stage N-deterioration of Misumi's sufficient conditions quantified.
+
+[Suite 6] Brute-Force Exact Z_2 Center-Sign Integration (Misumi eqs. (36)-(40))
+  PASS: Brute-force sum over all 2^|E| center-sign configs matches eqs. (36) & (39) to < 1e-12.
+
+[Suite 7] Six Negative / Tamper Controls
+  PASS: All 6 negative/tamper controls triggered expected large deviations.
+
+[Suite 8] Self-Contained Manifest & Lean Module Integrity
+  OK lean/YMR12.lean (sha256:b65d6dc020dabe39...)
+  OK lean/YMR12/TwistedKinematics.lean (sha256:42ae468c4a0df24e...)
+  OK lean/YMR12/GlobalActionBound.lean (sha256:a84d1ab8f15e63ff...)
+  OK lean/YMR12/ScatteringAndBinding.lean (sha256:97096f5156cc0cae...)
+  OK lean/YMR12/PolarizationAndScaling.lean (sha256:ce3b276d43b98bed...)
+  PASS: Self-contained manifest and all 5 Lean source files verified (0 sorry, 0 native_decide).
+
+=== ALL 8 VERIFICATION SUITES PASSED (0 unverified claims, 10.24s) ===

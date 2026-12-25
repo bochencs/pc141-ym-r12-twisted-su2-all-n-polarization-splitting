@@ -1,0 +1,42 @@
+=== Lean 4 Verification (PC-141 / YM-R12) ===
+Lean (version 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/7] Built YMR12.TwistedKinematics (1.8s)
+✔ [3/7] Built YMR12.ScatteringAndBinding (471ms)
+✔ [4/7] Built YMR12.PolarizationAndScaling (865ms)
+✔ [5/7] Built YMR12.GlobalActionBound (1.2s)
+✔ [6/7] Built YMR12 (183ms)
+Build completed successfully (7 jobs).
+=== Axiom & Sorry Audit ===
+'YMR12.Quat.twist_eater_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.Quat.no_trivial_center_char' depends on axioms: [propext]
+'YMR12.color1_tadpole_onshell_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.color23_tadpole_onshell_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.bubble_main_u4_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.bubble_G5_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.chord_action_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.anticomm_trace_bound_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.anticomm_trace_bound_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.center_dist_by_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.lemma2_Wx_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.lemma2_We_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.appendixA_N4_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.onshell_coord_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.scalar_diag_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.antisym_VV_SS_det_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.same_sign_strictly_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.mixed_pol_strictly_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.secular_root_exceeds_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.secular_root_exceeds_limit_neg_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.f3_lt_f2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.f3_lower_bound_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.phi_series_coeff_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.psi_series_coeff_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.amgm_dominance_n_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.amgm_dominance_n_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.riccati_upper_barrier_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.avg2_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.riccati_lower_barrier_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.bubble_remainder_floor_gt_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.regime2_tail_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YMR12.compensated_gaussian_margin_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== ALL LEAN 4.35.0 CHECKS PASSED (0 sorry, 0 native_decide, 0 warnings) ===

@@ -1,0 +1,7 @@
+name = "YMR12"
+version = "0.1.0"
+defaultTargets = ["YMR12"]
+
+[[lean_lib]]
+name = "YMR12"
+moreLeanArgs = ["-DwarningAsError=true"]

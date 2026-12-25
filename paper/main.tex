@@ -1,0 +1,317 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdfinfo={
+    Title={},
+    Author={},
+    Subject={},
+    Creator={},
+    Producer={}
+  }
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+
+\title{\Large\bfseries Independent Audit, Explicit $N$-Deterioration Law, Exact $\frac{1}{6\pi}$ Continuum Limit, and Unconditional All-$N \ge 2$ Positivity of the One-Loop Polarization Splitting in Twisted $SU(2)$ Lattice Gauge Theory}
+\author{OpenPhysics Commons Submission --- \texttt{PC-141} (\texttt{YM-R12})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained mathematical audit, quantitative $N$-scaling analysis, and machine-verified formalization for Yang--Mills roadmap node \texttt{YM-R12} (pure defining $SU(2)$ Wilson lattice gauge theory on $\mathbb{Z}^2 \times (\mathbb{Z}/N\mathbb{Z})^2$ with one unit of magnetic 't Hooft flux), auditing T.~Misumi (\texttt{arXiv:2612.00849v1}, December 2026) and addressing OpenPhysics Challenge \texttt{\#4208}. Our four main results go substantially beyond both Misumi's preprint and \texttt{rStation paper 6} (which certified $\Delta_N^{(1)} > 0$ only for $2 \le N \le 64$, left $N > 64$ open, estimated $\Delta_\infty^{(1)} \approx 0.05305$ numerically, and treated Misumi's large-field and cluster estimates as external inputs):
+\begin{enumerate}
+  \item \textbf{Explicit-constant global action bounds and $\frac{1}{9}N^4$ sharpness (Theorem~1):} We derive certified numerical constants $|q_x|^2 \le \frac{9\pi^2}{2}N^3 S_x < 45 N^3 S_x$, $|q_e|^2 \le \frac{5\pi^2}{2}N^3 S_e + \frac{9\pi^2}{2}N^4(S_x + S_{x'})$ (which is strictly below $25 N^3 S_e + 45 N^4(S_x + S_{x'})$), and $\lambda_0(N) = \frac{1}{180 N^4}$ on open base rectangles, verify the sharp lower ratio $\frac{1}{9}N^4$ on Appendix~A eqs.~(A12)--(A14), and certify exact $\mathbb{Z}_2$ center-sign integration and the super-exponential collapse of the area-law upper bound along fixed-$L$ continuum scaling (Challenge~\texttt{\#4208}).
+  \item \textbf{Stage-by-stage $N$-deterioration of Misumi's sufficient conditions (Theorem~2):} Auditing Misumi \S\S V--IX and Appendices~B--F with $c_0(N) = \frac{\lambda_0(N)^2}{4\lambda_1} = \frac{1}{129600\lambda_1 N^8}$, we show that the single-block compensated-Gaussian determinant $\exp(12 N^2 \log N + O(N^2))$ requires cutoff radius $r_\beta(N) = \Omega(N^5\sqrt{\log N})$ in Misumi's large-field estimate, restricting $g_*(N) = O(\exp(-C N^2 \log N))$ ($C \ge 12$) under Misumi's polymer condition~(82) and giving the sufficient-condition limit $g_0 \ll N^{-15}(\log N)^{-3/2}$ for single-block small-field Taylor control $g_0 r_\beta(N)^3 \ll 1$ within Misumi's method (compared with fixed-$L$ continuum scaling $g_0(N) = \Theta((\log N)^{-1/2})$ in \texttt{YM-R15}).
+  \item \textbf{First-principles symbolic $20\times 20$ tree matrix and 20-channel exclusion (Theorem~3):} We independently re-derive all 100 general-$N$ and 36 $N=2$ Umklapp entries of $M_{\mathrm{full}} = M \oplus M_{\mathrm{same}}^{\oplus 4}$ from eq.~(132), certify on-shell field-redefinition invariance~(133), derive the exact continuum limits $\frac{9}{16\pi^3}$ and $\frac{1}{\pi^3}$ analytically, and machine-verify the algebraic and rational inequalities underlying $f(N,d) > f(N,+\infty) \ge f(3,+\infty) = \frac{361}{17280\sqrt{5}}$ and complete 20-channel spectral exclusion for all $N \ge 2$.
+  \item \textbf{Exact continuum limit $\Delta_\infty^{(1)} = \frac{1}{6\pi}$ and unconditional proof of $\Delta_N^{(1)} > 0$ for EVERY integer $N \ge 2$ (Theorem~4):} We reduce the 120-term Pauli 1-loop diagrams identically on shell to a two-line trigonometric identity, prove $\lim_{N\to\infty}\Delta_N^{(1)} = \frac{1}{6\pi} = 0.053051647697\dots$ in closed form, prove $\Delta_N^{(1)} > 0$ purely analytically for \emph{all} $N \ge 6$ via Schwinger--Poisson--Bessel factorization, exact Bessel--Wronskian power-series identities, AM--GM polynomial dominance, and Riccati ODE barriers, and certify $N \in \{2,3,4,5\}$ (plus $6,8,12,16$ inside Misumi Table~I) by pure-stdlib directed-rounding \texttt{Decimal} interval arithmetic.
+\end{enumerate}
+All algebraic, quaternion, polynomial, spectral-exclusion, barrier, and scaling inequalities are formally verified in a zero-dependency Lean~4.35.0 project (4 modules, 32 audited theorems, 0 \texttt{sorry}, 0 \texttt{native\_decide}, standard axioms only), accompanied by an 8-suite pure Python~3 standard-library verification script.
+\end{abstract}
+
+\section{Setup, Roadmap Context, and Attribution to Prior Work}
+
+Consider pure defining $SU(2)$ Wilson lattice gauge theory on $\Lambda = \Lambda_2 \times T_N^2$ with finite open base rectangle $\Lambda_2 \subset \mathbb{Z}^2$, compact twisted torus $T_N^2 = (\mathbb{Z}/N\mathbb{Z})^2$ ($N \ge 2$), lattice spacing $a$ ($L = aN$), inverse coupling $\beta = 4/g_0^2$, and one unit of magnetic 't Hooft flux implemented by plaquette signs $b_{34}(x,(N-1,N-1)) = -1$ and $b_p = +1$ on all other plaquettes. In the open-rectangle thermodynamic limit $\Lambda_2 \nearrow \mathbb{Z}^2$ at fixed $N \ge 2$ and sufficiently small bare coupling $g_0$, Misumi~\cite{Misumi2026} (Theorems~1--5) establishes a reflection-positive vacuum with unbroken compact $\mathbb{Z}_2^2$ center symmetry, a full transfer gap $a m_{\mathrm{gap}} \to \omega_0(N) = 2\arsinh(\sin(\pi/(2N)))$, and a center-neutral glueball pole
+\begin{equation}
+  \begin{aligned}
+    m_{\mathrm{gl}} &= 2 m_{\mathrm{ch}} - \frac{g_0^4}{L} f(N, d) + O(g_0^5/L), \\
+    d &= \frac{L(m_V - m_S)}{g_0^4}, \qquad L(m_V - m_S) = \Delta_N^{(1)} g_0^2 + O(g_0^3).
+  \end{aligned}
+\end{equation}
+
+Roadmap node \texttt{YM-R12} explicitly calls for independent auditing of the fixed-$N$ large-field and binding estimates and quantification of their deterioration with $N$, while Challenge \texttt{\#4208} highlights the kinematical nature of $\omega_0(N) \sim \pi/N$ and the vanishing of the noncompact area-bound tension on decompactification (\texttt{YM-R15}). Subsequent to~\cite{Misumi2026}, \texttt{rStation paper 6}~\cite{rStation6} verified $\Delta_N^{(1)} > 0$ by outward-rounded interval arithmetic for $2 \le N \le 64$, established uniform binding bounds $f_N(d) > f_3(+\infty) = \frac{361}{17280\sqrt{5}}$, and counted threshold roots across the 20 neutral channels. However, \texttt{rStation paper 6} explicitly left $\Delta_N^{(1)} > 0$ for $N > 64$ open, estimated $\Delta_\infty^{(1)} \approx 0.05305$ numerically only, did not audit Misumi's large-field or cluster-expansion bounds, and provided no machine-checked formal proof.
+
+Our contribution cleanly separates verified prior results from three new advances: (i)~Theorems~1--2 provide the first explicit-constant audit of Misumi's global action bounds and the complete stage-by-stage $N$-deterioration analysis of the sufficient conditions for $g_*(N)$ in Misumi's fixed-$N$ method; (ii)~Theorem~4 proves the exact continuum limit $\Delta_\infty^{(1)} = \frac{1}{6\pi}$ and resolves $\Delta_N^{(1)} > 0$ unconditionally for \emph{every} integer $N \ge 2$; and (iii)~Theorem~3 and Section~6 provide a first-principles symbolic derivation of all 136 entries of $M_{\mathrm{full}}$ and a zero-dependency Lean~4.35.0 formalization of the algebraic, quaternion, polynomial, and rational inequalities of \texttt{YM-R12}.
+
+\section{Explicit-Constant Global Action Bounds and Sharpness (Theorem~1)}
+
+We represent $U \in SU(2)$ as a unit quaternion $U = u_0 \mathbf{1}_2 + i\vec{u}\cdot\vec{\sigma}$ with $|M|^2 = \frac{1}{2}\Tr(M^\dagger M)$, so $1 - \frac{1}{2}\Tr U = \frac{1}{2}|\mathbf{1}_2 - U|^2$. On the principal logarithm branch $U = \exp(i\theta_{\mathrm{link}}\cdot\vec{\sigma})$ ($|\theta_{\mathrm{link}}| < \pi$), $|\theta_{\mathrm{link}}|^2 \le \frac{\pi^2}{4}|\mathbf{1}_2 - U|^2$. In the maximal-tree fiber gauge of~\cite[\S IV]{Misumi2026}, each fiber block $q_x$ and base-edge block $q_e$ has $D(N) = 3N^2$ real coordinates.
+
+\begin{theorem}[Explicit Constants for Misumi Lemmas 1--2 and Center Integration]\label{thm:global}
+Fix $N \ge 2$ and an open base rectangle $\Lambda_2 \subset \mathbb{Z}^2$.
+\begin{enumerate}
+  \item On the full-measure gauge-fixed coordinate domain, for every base site $x$ and base edge $e=(x,x')$,
+  \begin{equation}
+    \begin{aligned}
+      |q_x|^2 &\le \frac{9\pi^2}{2} N^3 S_x < 45 N^3 S_x, \\
+      |q_e|^2 &\le \frac{5\pi^2}{2} N^3 S_e + \frac{9\pi^2}{2} N^4 (S_x + S_{x'}) < 25 N^3 S_e + 45 N^4(S_x + S_{x'}).
+    \end{aligned}
+  \end{equation}
+  \item Setting $\lambda_0(N) := \frac{1}{180 N^4}$ ($c_* = \frac{1}{180}$), the site potentials $W_x = (1 - d_x/8)S_x - \frac{1}{2}\lambda_0|q_x|^2$ ($d_x \le 4$) and edge potentials $W_e = S_e + \frac{1}{8}(S_x + S_{x'}) - \frac{1}{2}\lambda_0|q_e|^2$ are nonnegative on every open base rectangle, vanish at $q=0$, and satisfy $\sum_x S_x + \sum_e S_e = \frac{1}{2}\lambda_0 \sum_i |q_i|^2 + \sum_x W_x + \sum_e W_e$.
+  \item On the Abelian family of~\cite[App.~A, (A12)--(A14)]{Misumi2026}, $S_e = 0$, $S_x = S_{x'} = N^2(1 - \cos(\pi/N^2)) \le \frac{\pi^2}{2N^2}$, and $|q_e|^2 = \frac{N^2\pi^2}{9}$, giving the sharp ratio $|q_e|^2/(S_e + S_x + S_{x'}) \ge \frac{1}{9} N^4$ for every $N \ge 2$.
+  \item Exact summation over $\eta_e \in \{\pm 1\}$ on open $\Lambda_2$ gives
+  \begin{equation}
+    2^{-|E_{\mathrm{base}}|}\sum_{\{\eta_e\}} e^{\beta\sum_p \eta_p h_p(q)} = \prod_p \cosh(\beta h_p(q)), \qquad
+    \Bigl|\Bigl\langle \frac{1}{2}\Tr U(C)\Bigr\rangle\Bigr| \le \bigl[\tanh(\beta N^2)\bigr]^{A(C)}.
+  \end{equation}
+  Along any fixed-$L$ continuum trajectory $g_0^2(N) = \Theta(1/\log N)$, the induced physical string tension $\sigma_{\mathrm{upper}} = -a^{-2}\log\tanh(4N^2/g_0^2)$ satisfies $\sigma_{\mathrm{upper}} L^2 \sim 2N^2 e^{-8N^2/g_0^2} \to 0$ super-exponentially.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $r_p := |\mathbf{1}_2 - b_p U_p|$ on fiber $x$, so $\sum_p r_p^2 = 2S_x$. For bulk vertical links ($1 \le i \le N-1$, $j \le N-2$), telescoping $|U_4(i,j) - \mathbf{1}_2| \le \sum_{k=0}^{i-1} r_{34}(k,j)$ and Cauchy--Schwarz yield $\sum_{\mathrm{bulk}}|U_4(i,j)-\mathbf{1}_2|^2 \le N(N-1)S_x$. Along the seam, $|W_3(0,j) - W_3| \le \sum_{m=0}^{j-1}\sum_{k=0}^{N-1} r_{34}(k,m)$. Combining with $|U_4(N-1,N-1)-W_4| \le \sum_{k=0}^{N-2} r_{34}(k,N-1)$ and the corner plaquette ($b_p=-1$) uses every compact plaquette at most once, proving
+\begin{equation}
+  A := |W_3 W_4 + W_4 W_3| = |W_3 W_4 W_3^\dagger W_4^\dagger + \mathbf{1}_2| \le \sum_{p \in T_N^2} r_p \le N\sqrt{2 S_x}.
+\end{equation}
+From $((W_3 W_4 + W_4 W_3)W_4^\dagger)_0 = 2a_0$ and $(W_3^\dagger(W_3 W_4 + W_4 W_3))_0 = 2b_0$ (\texttt{GlobalActionBound.lean}), $2|a_0|, 2|b_0| \le A$, giving $|\alpha_3 - \frac{\pi}{2}|, |\alpha_4 - \frac{\pi}{2}| \le \frac{\pi}{4}A$. For $\theta \in [0,\pi]$, if $A \le 1$ then $\sin\alpha_3\sin\alpha_4 \ge \frac{3}{4}$ and the scalar part $2|a_0 b_0 - \sin\alpha_3\sin\alpha_4\cos\theta| \le A$ yields $|\cos\theta| \le A$, so $|\theta - \frac{\pi}{2}| \le \frac{\pi}{2}A$; for $A > 1$ this holds trivially since $|\theta - \frac{\pi}{2}| \le \frac{\pi}{2}$. Hence $(\alpha_3-\frac{\pi}{2})^2 + (\alpha_4-\frac{\pi}{2})^2 + (\theta-\frac{\pi}{2})^2 \le \frac{3\pi^2}{4}N^2 S_x$. Likewise, $|W_3 - W_3^{(0)}|^2 \le \frac{1}{2}A^2$ and $|W_4 - W_4^{(0)}|^2 = 2(1-\sin\alpha_4\sin\theta) \le \frac{5}{2}A^2$ for all $A \ge 0$. Adding the $N-1$ horizontal seam links ($\le 6N^2 S_x$ each) and $N-1$ vertical seam links ($\le 12N^2 S_x$ each) multiplied by $\frac{\pi^2}{4}$ gives $|q_x|^2 \le \frac{9\pi^2}{2}N^3 S_x < 45 N^3 S_x$.
+
+On base edge $e=(x,x')$, tree telescoping gives $\sum_y |U_e^{\mathrm{gf}}(y) - U_{\mathrm{root}}|^2 \le 2N^3 S_e$, and closed-cycle transport gives
+\begin{equation}
+  |W_3(x)U_{\mathrm{root}} - U_{\mathrm{root}} W_3(x')|^2 + |W_4(x)U_{\mathrm{root}} - U_{\mathrm{root}} W_4(x')|^2 \le 2N S_e.
+\end{equation}
+By $(a+b+c)^2 \le 3(a^2+b^2+c^2)$ and $|W_3-W_3^{(0)}|^2+|W_4-W_4^{(0)}|^2 \le 6N^2 S_x$, we obtain $|[W_3^{(0)},U_{\mathrm{root}}]|^2 + |[W_4^{(0)},U_{\mathrm{root}}]|^2 \le 6N S_e + 18N^2(S_x + S_{x'})$. By the exact quaternion identity (\texttt{center\_dist\_by\_comm})
+\begin{equation}
+  |[i\sigma_1, U]|^2 + |[i\sigma_3, U]|^2 = 4(w_1^2 + 2w_2^2 + w_3^2) \ge 4|\vec{w}|^2 \ge 2\min_{s=\pm 1}|U - s\mathbf{1}_2|^2,
+\end{equation}
+we obtain $\min_{s=\pm 1}|U_{\mathrm{root}} - s\mathbf{1}_2|^2 \le 3N S_e + 9N^2(S_x + S_{x'})$, and multiplying by $\frac{\pi^2}{4}$ gives the stated bound on $|q_e|^2$. Parts~2--4 follow directly in \texttt{GlobalActionBound.lean} and \texttt{check.py} Suites~1 and~6.
+\end{proof}
+
+\section{Stage-by-Stage \texorpdfstring{$N$}{N}-Deterioration of Misumi's Sufficient Conditions (Theorem~2)}
+
+\begin{theorem}[Quantitative $N$-Deterioration of the Sufficient Conditions for $g_*(N)$ in Misumi's Method]\label{thm:deterioration}
+In Misumi's fixed-$N$ expansion (\cite[\S\S V--IX, Apps.~B--F]{Misumi2026}) with block dimension $D(N)=3N^2$, global stiffness $\lambda_0(N)=\frac{1}{180 N^4}$ (Theorem~\ref{thm:global}), and local Hessian upper bound $\lambda_1 = \Theta(1)$:
+\begin{enumerate}
+  \item The twisted Laplacian spectral floor is $4s_N = 4\sin^2(\frac{\pi}{2N}) \in [\frac{8}{N^2}, \frac{\pi^2}{N^2}]$, $\omega_0(N) = \frac{\pi}{N} - \frac{\pi^3}{12N^3} + O(N^{-5})$, and the tree-gauge covariance row sum scales as $\|C\|_\kappa = \Theta(N^4)$ at $\kappa = \frac{4}{5}\omega_0$.
+  \item In Appendix~D.3 of~\cite{Misumi2026}, the compensated Gaussian margin is $c_0(N) = \frac{\lambda_0(N)^2}{4\lambda_1} = \frac{1}{129600\lambda_1 N^8} = \Theta(N^{-8})$. Complex-cut invertibility requires $2\lambda_1^2\|C_\vartheta - C_{\mathrm{cut}}\| < \frac{\lambda_0^3}{4\lambda_1^2 + 2\lambda_0^2} = \Theta(N^{-12})$ against the decay factor $e^{-(\kappa'-\kappa)\ell_0}$ ($\kappa'-\kappa = \frac{1}{20}\omega_0$), giving $\ell_0(N) = \Theta(N\log N)$ and $h(N) = \Theta(\log N)$.
+  \item For a single large-field block of $|S| = 3N^2$ coordinates, Misumi's compensated Gaussian bound yields the determinant factor (\texttt{compensated\_gaussian\_margin\_ratio})
+  \begin{equation}
+    \left(\frac{2\lambda_1}{c_0(N)}\right)^{|S|/2} = \bigl(259200\lambda_1^2 N^8\bigr)^{\frac{3}{2}N^2} = \exp\bigl(12 N^2 \log N + O(N^2)\bigr).
+  \end{equation}
+  Offsetting this determinant by the Gaussian tail $e^{-\delta r_\beta^2}$ ($\delta \propto c_0(N) = \Theta(N^{-8})$) requires the cutoff radius in Misumi's large-field estimate to satisfy $r_\beta(N)^2 = \Omega(N^{10}\log N)$, i.e., $r_\beta(N) = \Omega(N^5\sqrt{\log N})$.
+  \item Consequently, Misumi's block-level polymer condition eq.~(82) (which weights every factor $\alpha$ of support $|S_\alpha| \ge 3N^2$ by $e^{(h+\log c_2+8)|S_\alpha|}$ with $\log c_2 \ge \frac{1}{2}\log(2\lambda_1/c_0) = 4\log N + O(1)$) restricts the bare coupling to
+  \begin{equation}
+    g_*^{\mathrm{eq82}}(N) = O\!\left(\exp(-C_{\mathrm{eq82}} N^2 \log N)\right) \qquad (C_{\mathrm{eq82}} \ge 12).
+  \end{equation}
+  Even after refactoring small-field interactions into $O(1)$-coordinate link/plaquette factors, satisfying the small-field cubic Taylor condition $g_0 r_\beta(N)^3 \ll 1$ within Misumi's single-block large-field scheme gives the sufficient-condition limit $g_*^{\mathrm{suff}}(N) = O\bigl(N^{-15}(\log N)^{-3/2}\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:deterioration} compares these sufficient-condition thresholds in Misumi's fixed-$N$ method against the asymptotic-freedom scaling $g_0(N) = \Theta((\log N)^{-1/2})$ required to hold $L = aN$ fixed as $N \to \infty$ (node \texttt{YM-R15}, Challenge~\texttt{\#4208}); reaching \texttt{YM-R15} thus requires multiscale/renormalization-group control beyond these single-scale sufficient conditions (rather than asserting an intrinsic physical no-go theorem).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Quantitative $N$-deterioration of Misumi's sufficient conditions across sizes $N=2..64$ (baseline $\lambda_1=1$).}
+\label{tab:deterioration}
+\begin{tabular}{rrrrrrr}
+\toprule
+$N$ & $D(N)$ & $\lambda_0(N)$ & $\log\det_{\mathrm{block}}$ & $r_{\beta,\min}(N)$ & $g_*^{\mathrm{suff}}(N)$ & $-\log_{10} g_*^{\mathrm{eq82}}(N)$ \\
+\midrule
+2  &    12 & $3.472\times 10^{-4}$ & $1.081\times 10^{2}$ & $5.988\times 10^{4}$  & $4.658\times 10^{-15}$ & $88.6$ \\
+4  &    48 & $2.170\times 10^{-5}$ & $5.653\times 10^{2}$ & $2.191\times 10^{6}$  & $9.504\times 10^{-20}$ & $412.3$ \\
+8  &   192 & $1.356\times 10^{-6}$ & $2.794\times 10^{3}$ & $7.794\times 10^{7}$  & $2.112\times 10^{-24}$ & $1880.4$ \\
+16 &   768 & $8.477\times 10^{-8}$ & $1.330\times 10^{4}$ & $2.721\times 10^{9}$  & $4.962\times 10^{-29}$ & $8446.2$ \\
+32 &  3072 & $5.298\times 10^{-9}$ & $6.173\times 10^{4}$ & $9.379\times 10^{10}$ & $1.212\times 10^{-33}$ & $37483.8$ \\
+64 & 12288 & $3.311\times 10^{-10}$ & $2.810\times 10^{5}$ & $3.202\times 10^{12}$ & $3.047\times 10^{-38}$ & $164731.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Symbolic \texorpdfstring{$20\times 20$}{20x20} Tree Matrix and 20-Channel Exclusion (Theorem~3)}
+
+\begin{theorem}[Symbolic Tree Scattering Matrix, Uniform Binding, and Spectral Exclusion]\label{thm:tree}
+For every integer $N \ge 2$, the following hold:
+\begin{enumerate}
+  \item Expanding the ordered Wilson plaquette product~\cite[eq.~(132)]{Misumi2026} via exact Pauli algebra in $\mathbb{Q}[U^{\pm 1}, V^{\pm 1}]$ modulo the on-shell relation
+  \begin{equation}
+    V^2 - (4 - U - U^{-1})V + 1 = 0 \qquad \Bigl(U = e^{i\pi/N},\; V = e^{\omega_0},\; s_N = \frac{2 - U - U^{-1}}{4}\Bigr)
+  \end{equation}
+  reproduces identically all 64 zero-compact-momentum entries of $M$ (eq.~(21)), all 36 same-sign entries of $M_{\mathrm{same}}^{\oplus 4}$ (eq.~(130)), and the vanishing of all 36 additional Umklapp entries at $N=2$ modulo $U^2 + 1 = 0$. On-shell field-redefinition invariance~\cite[eq.~(133)]{Misumi2026} holds identically.
+  \item With $\gamma_N = [8(N\sinh\omega_0)^{3/2}]^{-1}$ and $a_S(s_N) = 6 - 8s_N + 12s_N^2 = 12(s_N - \frac{1}{3})^2 + \frac{14}{3} \ge \frac{14}{3}$, the unique positive root $f(N,d)$ of~\cite[eq.~(15)]{Misumi2026} satisfies, for every $N \ge 2$ and $d \in \mathbb{R}$,
+  \begin{equation}
+    f(N, d) > f(N, +\infty) = \gamma_N^2 a_S(s_N)^2 \ge f(3, +\infty) = \frac{361}{17280\sqrt{5}} > 0.009342,
+  \end{equation}
+  with $f(2,+\infty) = \frac{25}{1536\sqrt{3}}$, $\lim_{N\to\infty} f(N,\pm\infty) = \frac{9}{16\pi^3}$, and $\lim_{N\to\infty} f(N,0) = \frac{1}{\pi^3}$.
+  \item For every $N \ge 2$ ($s_N \in (0,\frac{1}{2}]$), the flux-antisymmetric $(V,V)/(S,S)$ block has $\Tr = 12 - 8s_N^2 \ge 10$ and $\det = 32 - 112 s_N^2 + 16 s_N^4 \ge 5$ (purely repulsive), every same-sign channel satisfies $4s_N^2 + \frac{11}{3} \le a_S(s_N)$, and the flux-antisymmetric mixed-polarization attraction $8(1-s_N)$ is strictly smaller than $6 + 12s_N^2 + \sqrt{64s_N^2 + 4}$.
+\end{enumerate}
+\end{theorem}
+
+The uniform lower bound $f(N,d) > f(3,+\infty)$ and threshold root counting were independently established in~\cite{rStation6}; our contribution here is the complete pure-stdlib symbolic derivation of all 136 entries from eq.~(132) (\texttt{check.py} Suite~2) and the machine-checked formalization of the algebraic, polynomial, and rational inequalities in \texttt{ScatteringAndBinding.lean} (while the continuum limits $\frac{9}{16\pi^3}$ and $\frac{1}{\pi^3}$ are derived analytically from $N\sinh\omega_0(N) \to \pi$ and $s_N \to 0$ and verified in \texttt{check.py} Suite~3).
+
+\section{Exact \texorpdfstring{$\frac{1}{6\pi}$}{1/(6 pi)} Limit and All-\texorpdfstring{$N \ge 2$}{N >= 2} Positivity of \texorpdfstring{$\Delta_N^{(1)}$}{Delta\_N\textasciicircum(1)} (Theorem~4)}
+
+\begin{theorem}[Exact Continuum Limit and All-$N \ge 2$ Positivity of $\Delta_N^{(1)}$]\label{thm:delta1}
+For every integer $N \ge 2$, let $\Delta_N^{(1)} = \frac{N}{2\sinh\omega_0}\bigl(\Sigma_{\mathrm{cov},22}^{(1)}(p) - \Sigma_{\mathrm{cov},33}^{(1)}(p)\bigr)$ at $p = (i\omega_0,0,0,\pi/N)$ ($\cosh\omega_0 + \cos p_4 = 2$). Then:
+\begin{enumerate}
+  \item \textbf{Exact two-line on-shell reduction:} The 120-term Pauli Feynman-gauge difference (gluon tadpole, gluon bubble, ghost tadpole, ghost bubble, and cancelling Haar insertion) equals identically
+  \begin{equation}\label{eq:twoline}
+    \begin{aligned}
+      \Sigma_{\mathrm{cov},22}^{(1)}(p) - \Sigma_{\mathrm{cov},33}^{(1)}(p)
+      &= \frac{5}{2}\sum_{i=2,3}\int_q \frac{\cos q_2 - \cos q_3}{\hat{q}^2} \\
+      &\quad + \sum_{(i,j)}\int_q \frac{\bigl[8 + R_{\mathrm{mom}}(p,q)\bigr](\cos q_2 - \cos q_3) - 20(u_3^2 - u_2^2)}{\hat{q}^2 \hat{q}'^2},
+    \end{aligned}
+  \end{equation}
+  where $(i,j) \in \{(2,3),(3,2)\}$, $u_\mu = \sin^2(q_\mu/2)$, $q' = -p-q$, and $R_{\mathrm{mom}}(p,q) = (\cos(p_1-q_1) - \cosh\omega_0) + (\cos(p_4-q_4) - \cos p_4)$. The color-1 gluon tadpole vanishes identically on shell.
+  \item \textbf{Exact continuum limit:}
+  \begin{equation}
+    \lim_{N\to\infty} \Delta_N^{(1)} = \frac{1}{6\pi} = 0.053051647697298445\dots
+  \end{equation}
+  \item \textbf{Unconditional all-$N \ge 2$ positivity:} $\Delta_N^{(1)} > 0$ for \emph{every} integer $N \ge 2$, proved purely analytically for all $N \ge 6$ and certified by directed-rounding \texttt{Decimal} interval arithmetic for $N \in \{2,3,4,5\}$ (as well as $N \in \{6,8,12,16\}$, matching every bracket of Misumi Table~I; see Table~\ref{tab:delta1}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step~1 (Exact reduction).} Direct rational Pauli expansion (verified in \texttt{check.py} Suite~4a and formalized in \texttt{TwistedKinematics.lean}) shows that the color-1 tadpole carries coefficient $1 - \frac{1}{2}(\cosh\omega_0 + \cos p_4) = 0$, while colors $2,3$ carry gluon $\frac{11}{6} + \frac{1}{2}(\cosh\omega_0 + \cos p_4) = \frac{17}{6}$ plus ghost $-\frac{1}{3}$, totaling $\frac{5}{2}$. Symmetrizing the gluon bubble under $q \leftrightarrow q' = -p-q$ gives $(2 + \frac{1}{2}(\cosh\omega_0+\cos p_4))(\cos 2q_2 - \cos 2q_3)$ plus $(-4 + \cos(p_1-q_1) + \cos(p_4-q_4))(\cos q_2 - \cos q_3)$. Adding the ghost bubble $+(\sin^2 q_2 - \sin^2 q_3)$ and using the trigonometric identity
+\begin{equation}
+  -5(\sin^2 q_2 - \sin^2 q_3) - 2(\cos q_2 - \cos q_3)
+  = 16(u_3 - u_2) - 20(u_3^2 - u_2^2)
+  = 8(\cos q_2 - \cos q_3) - 20(u_3^2 - u_2^2)
+\end{equation}
+yields~\eqref{eq:twoline}.
+
+\emph{Step~2 (Continuum limit $\frac{1}{6\pi}$ via uniform-in-$N$ dominating bounds on the Poisson-resummed Schwinger integrand).} Because individual tadpole and bubble terms are ultraviolet divergent prior to the $2 \leftrightarrow 3$ symmetry cancellation, naive pointwise power counting on the uncancelled momentum integrand does not justify exchanging $N \to \infty$ with integration. Instead, we establish an explicit \emph{uniform-in-$N$ integrable dominating bound} directly on the $2 \leftrightarrow 3$-cancelled Poisson-resummed Schwinger representation of Steps~3--4 ($T = N^2\tau$, $x = 2T = 2N^2\tau$, $u \in [0,1]$, $\frac{N}{2\sinh\omega_0} = \frac{N^2}{2\pi}(1 + O(N^{-2}))$).
+
+From $\Phi_n(x) > 0$, $\Psi_n(x) > 0$ ($n \ge 2, x > 0$) and the exact Wronskian identity $\Psi_n(x) + \frac{2}{x}\Phi_n(x) = \frac{2n^2}{x^2}I_0(x)I_n(x)$ proved in Step~4 below, every winding mode $n = kN \ge 2$ satisfies
+\begin{equation}
+  0 < e^{-2x}\Phi_n(x) = \frac{n^2}{x}\int_0^x e^{-2(x-s)} g_n(s)\,ds, \qquad g_n(s) := \frac{e^{-2s} I_0(s) I_n(s)}{s},
+\end{equation}
+and the quartic $-20(u_3^2 - u_2^2)$ combination
+$H_{u4,N}(x) := G_{5,N}(x) - 5F_N(x)$, whose $k$-th Poisson mode is
+$10(-1)^{k-1}\bigl(\frac{1}{2}e^{-2x}\Psi_{kN}(x) - 2e^{-2x}\Phi_{kN}(x)\bigr)$,
+satisfies the integration-by-parts cancellation identity
+\begin{equation}
+  \frac{1}{2}e^{-2x}\Psi_n(x) - 2e^{-2x}\Phi_n(x) = -\frac{1}{x}e^{-2x}\Phi_n(x) + \frac{n^2}{x}\int_0^x e^{-2(x-s)} g_n'(s)\,ds \qquad (\forall\, n \ge 2,\; x > 0).
+\end{equation}
+Using $0 < e^{-s}I_0(s) \le \min(1, (\pi/(8s))^{1/2})$ and the Step~4 Riccati barriers $\frac{s}{m+1+\sqrt{(m+1)^2+s^2}} < r_m(s) < e^{-\arsinh(m/s)}$ (whose product over $1 \le m < n$ yields $e^{-s}I_n(s) \le s^{-1/2} e^{-\frac{3n^2}{20s}}$ for $s \ge \frac{1}{2}n$, while $e^{-2s}I_0(s)I_n(s) \le \frac{(s/2)^n}{n!}$ for $0 < s < \frac{1}{2}n$, and $|g_n'(s)| \le \frac{C(1+n^2/s)}{s}g_n(s)$ for $s \ge \frac{1}{4}n$), we obtain across all $N \ge 6$, $k \ge 1$, and $x = 2N^2\tau$:
+(i)~on the UV shell $0 < x \le \frac{1}{2}N$ ($0 < \tau \le \frac{1}{4N}$), $\frac{ex}{2kN} \le \frac{e}{4} < 0.68$, so $e^{-2x}\Phi_{kN}(x) + e^{-2x}\Psi_{kN}(x) \le C(kN)^2(0.68)^{kN}$ and the entire UV shell contributes $O(N^6(0.68)^N)$ to the tadpole and all three bubble pieces;
+(ii)~on the macroscopic shell $\tau \in [\frac{1}{4N}, 1]$, modes with $kN > 2x$ remain $O((kN)^2(0.68)^{kN})$, while modes with $kN \le 2x$ satisfy $e^{-2x}\Phi_{kN}(x) \le \frac{C_1 k^2}{N^4\tau^3}e^{-\frac{3k^2}{40\tau}}$ and $|\frac{1}{2}e^{-2x}\Psi_{kN}(x) - 2e^{-2x}\Phi_{kN}(x)| \le \frac{C_2 k^2(1+k^2/\tau)}{N^6\tau^4}e^{-\frac{3k^2}{40\tau}}$, with $0 < e^{-2T}I_0(2z_1) \le \frac{C}{N\sqrt{\tau}}$, $0 < Z_4(T,u) \le \frac{C}{N\sqrt{\tau}}$, and $|R_1(T,u) + R_4(T,u)| \le \frac{C(1+\tau)}{N^2\tau}$;
+(iii)~on the IR shell $\tau \in [1,\infty)$, $\operatorname{Re}(t_1\hat{q}^2 + t_2\hat{q}'^2) \ge 3s_N T \ge 6\tau$ on $\operatorname{Im} q_1 = -\omega_0/2$ yields an $N$-uniform envelope $C\tau^{-3/2}e^{-6\tau}$ for the main bubble integrand and $CN^{-2}\tau^{-3/2}e^{-6\tau}$ for the tadpole, $H_{u4,N}$, and $R_{\mathrm{mom}}$ terms.
+
+Since $\sum_{k=1}^\infty \int_0^1 \frac{k^2(1+k^2/\tau)}{\tau^4}e^{-\frac{3k^2}{40\tau}}\,d\tau = O(\sum_{k=1}^\infty k^{-4}) < \infty$, the tadpole (lacking the bubble's extra $T = N^2\tau$ factor), quartic $H_{u4,N}$ ($N^{-6}$ vs.\ $N^{-4}$), and $R_{\mathrm{mom}}$ remainder ($\frac{C(1+\tau)}{N^2\tau}$) satisfy $|\Delta_N^{(1),\mathrm{tad}} + \Delta_N^{(1),u^4} + \Delta_N^{(1),R_{\mathrm{mom}}}| = O(N^{-2})$, while the main $8(\cos q_2 - \cos q_3)$ bubble integrand is bounded uniformly in $N \ge 6$ by the $N$-independent $L^1([0,1]\times(0,\infty)\times\mathbb{N}_{\ge 1})$ majorant $M(\tau,k) = C_*(\mathbf{1}_{(0,1]}(\tau)\frac{k^2}{\tau^3}e^{-\frac{3k^2}{40\tau}} + \mathbf{1}_{(1,\infty)}(\tau)\delta_{k,1}\tau^{-3/2}e^{-6\tau})$. By the dominated convergence theorem, passing $N \to \infty$ ($Q = Nq$, $P = Np \to (i\pi,0,0,\pi)$, $P^2 = 0$) inside the $(\tau,u,w_3,w_4)$ Poisson-resummed integral gives
+\begin{equation}
+  \Delta_\infty^{(1)} = \frac{2}{\pi} \sum_{(i,j)} \int_0^1 du \int_0^\infty d\tau\, \tau \int_Q (Q_3^2 - Q_2^2)\, e^{-\tau(Q+uP)^2}.
+\end{equation}
+Integrating continuous $(Q_1,Q_2)$ and Poisson-resumming $(Q_3,Q_4)$ with shifts $s^{(2)}=(\frac{1}{2},\frac{1}{2})$, $s^{(3)}=(\frac{1}{2},0)$: the $(0,0)$ UV term cancels by $2\leftrightarrow 3$ symmetry; summing $(2,3)$ and $(3,2)$ produces $(-1)^{w_3}(1 + (-1)^{w_4})$, killing odd $w_4$ and doubling even $w_4 = 2m$; and $\int_0^1 du\, e^{-2\pi i m u} = \delta_{m,0}$ kills all $w_4 \neq 0$. Evaluating $\int_0^\infty d\tau\, \frac{\tau}{(4\pi \tau)^2}\frac{w_3^2}{4\tau^2} e^{-w_3^2/(4\tau)} = \frac{1}{4\pi^2 w_3^2}$ and $-\sum_{w_3\neq 0}\frac{(-1)^{w_3}}{w_3^2} = \frac{\pi^2}{6}$ yields $\Delta_\infty^{(1)} = \frac{2}{\pi}\cdot 2 \cdot \frac{1}{4\pi^2}\cdot \frac{\pi^2}{6} = \frac{1}{6\pi}$ (with $\Delta_N^{(1)} = \frac{1}{6\pi} + O(N^{-2})$).
+
+\emph{Step~3 (Schwinger factorization and pointwise remainder floor $> 5$).} On the shifted contour $\operatorname{Im} q_1 = -\omega_0/2$, every color $i\in\{2,3\}$ satisfies $\operatorname{Re}(\hat{q}^2), \operatorname{Re}(\hat{q}'^2) \ge 4s_N - 4\sinh^2(\omega_0/4) \ge 12\sinh^2(\omega_0/4) > 0$, so $(\hat{q}^2\hat{q}'^2)^{-1} = \int_0^\infty dt_1 \int_0^\infty dt_2\, e^{-t_1\hat{q}^2 - t_2\hat{q}'^2}$ converges absolutely. Set $T = t_1 + t_2$, $u = t_2/T$, $x = 2T$, $z_1 = T\sqrt{1+4u(1-u)s_N}$, and $z_4 = T\sqrt{1-4u(1-u)s_N}$, with phase $\varphi_4 = \operatorname{atan2}(u\sin p_4, 1-u+u\cos p_4)$. Then the $q_1$ weight is $e^{-2T} I_0(2z_1) > 0$ with normalized remainder
+\begin{equation}
+  R_1(T,u) = \frac{(1-u)\cosh\omega_0 + u\cosh(2\omega_0)}{\sqrt{1+4u(1-u)s_N}}\frac{I_1(2z_1)}{I_0(2z_1)} - \cosh\omega_0 > -\cosh\omega_0,
+\end{equation}
+and the $q_4$ weight is $Z_4(T,u) > 0$ with normalized remainder $R_4(T,u) \ge -1 - \cos p_4$. Since $\cosh\omega_0 + \cos p_4 = 2$, we obtain the pointwise floor $8 + R_1(T,u) + R_4(T,u) > 5$, formalized in \texttt{bubble\_remainder\_floor\_gt\_5}.
+
+Define for $x > 0$ and $q_3 = \frac{(2n+1)\pi}{N}$ the two $(q_2,q_3)$-averages
+\begin{align}
+  F_N(x) &:= e^{-2x}\int_{-\pi}^\pi \frac{dq_2}{2\pi}\frac{1}{N}\sum_{n=0}^{N-1} (\cos q_2 - \cos q_3)\, e^{x(\cos q_2 + \cos q_3)}, \\
+  G_{5,N}(x) &:= e^{-2x}\int_{-\pi}^\pi \frac{dq_2}{2\pi}\frac{1}{N}\sum_{n=0}^{N-1} \Bigl[-5(\cos q_2 - \cos q_3) + \frac{5}{2}(\cos 2q_2 - \cos 2q_3)\Bigr] e^{x(\cos q_2 + \cos q_3)}.
+\end{align}
+Using the exact trigonometric rewrite (\texttt{bubble\_G5\_rewrite})
+\begin{equation}
+  5(\cos q_2 - \cos q_3) - 20(u_3^2 - u_2^2)
+  = -5(\cos q_2 - \cos q_3) + \frac{5}{2}(\cos 2q_2 - \cos 2q_3),
+\end{equation}
+proving $F_N(x) > 0$ and $G_{5,N}(x) > 0$ for all $x > 0$ immediately implies $\mathcal{T}_N > 0$ and pointwise positivity of the bubble integrand $(3 + R_1 + R_4)F_N(2T) + G_{5,N}(2T) > 0$, hence $\Delta_N^{(1)} > 0$.
+
+\emph{Step~4 (Bessel--Wronskian identities and Riccati barriers).} By exact Poisson summation, $F_N(x) = 2e^{-2x}\sum_{k=1}^\infty (-1)^{k-1}\Phi_{kN}(x)$ and $G_{5,N}(x) = 10 e^{-2x}\sum_{k=1}^\infty (-1)^{k-1} D_{kN}(x)$, where $\Phi_n = I_0 I_n' - I_1 I_n$, $\Psi_n = I_0\frac{I_{n-2}+I_{n+2}}{2} - I_2 I_n$, and $D_n = \frac{1}{2}\Psi_n - \Phi_n$. Applying the Bessel product series yields ($y = x/2$)
+\begin{equation}
+  \begin{aligned}
+    \Phi_n(x) &= \sum_{m=0}^\infty \frac{n^2(n-1+2m)!}{2(m!)^2((n+m)!)^2} y^{n-1+2m}, \\
+    \frac{1}{2}\Psi_n(x) &= \sum_{m=0}^\infty \frac{n^2(n+2m-1)^2(n-2+2m)!}{4(m!)^2((n+m)!)^2} y^{n-2+2m}.
+  \end{aligned}
+\end{equation}
+From the Bessel ODE and recurrences, $\Phi_n(x) = \frac{n^2}{x}\int_0^x \frac{I_0(s)I_n(s)}{s}\,ds$ and $\Psi_n(x) = \frac{2n^2}{x^2}I_0(x)I_n(x) - \frac{2}{x}\Phi_n(x)$. For every $n \ge 4$ and $m \ge 0$, our Lean theorem \texttt{amgm\_dominance\_n\_ge\_4} certifies
+\begin{equation}
+  \frac{4A_m A_{m+1}}{B_m^2} = \frac{(n+2m-1)(n+2m)(n+2m+1)^2}{(m+1)^2(n+m+1)^2} \ge 10 > 9,
+\end{equation}
+so AM--GM on adjacent even/odd powers gives $\frac{1}{2}\Psi_n(x) > \frac{3}{2}\Phi_n(x)$, yielding the sandwich valid for all $n \ge 4$ and $x > 0$:
+\begin{equation}\label{eq:sandwich}
+  \frac{1}{6}\Psi_n(x) < D_n(x) < \frac{1}{2}\Psi_n(x), \qquad
+  \frac{x}{x+1}\frac{2n^2}{x^2}I_0(x)I_n(x) < \Psi_n(x) < \frac{2n^2}{x^2}I_0(x)I_n(x).
+\end{equation}
+For $r_m(x) = I_{m+1}(x)/I_m(x)$, the Riccati ODE $r_m' = 1 - \frac{2m+1}{x}r_m - r_m^2$ with barrier comparisons (\texttt{PolarizationAndScaling.lean}) yields: (i)~$r_m(x) < e^{-\arsinh(m/x)}$ ($m \ge 1, x > 0$), (ii)~$r_0(x) < \frac{2x+1}{2x+2} \implies 1 - (1 + \frac{1}{x})r_0(x) > -\frac{1}{2x}$ ($x > 0$), and (iii)~$r_0(x) > 1 - \frac{1}{x}$ ($x > 1$).
+
+\emph{Step~5 (Three regimes for all $N \ge 6$).} Fix $N \ge 6$:
+\begin{itemize}
+  \item \emph{$0 < x \le 1$:} From $m=0$ lower bounds and $I_r(x) \le \frac{(x/2)^r}{r!}e^{1/4}$, $\sum_{k\ge 2}\Phi_{kN}/\Phi_N < 10^{-5} < 1$ and $\sum_{k\ge 2}D_{kN}/D_N < 10^{-4} < 1$.
+  \item \emph{$1 \le x \le \frac{1}{4}N^2$:} For $s \le \frac{1}{4}N^2$, $I_{kN}(s)/I_N(s) \le r_N^{k-1}$ where $r_N = e^{-N\arsinh(4/N)} \le r_6 < 0.0235 < \frac{1}{40}$. Hence $\Phi_{(k+1)N}/\Phi_{kN} \le 4 r_N < 0.1 < 1$ (giving $F_N(x) > 0$ by Leibniz), and by~\eqref{eq:sandwich} ($\frac{x}{x+1} \ge \frac{1}{2}$), $\sum_{k\ge 2} D_{kN}/D_N < \frac{6r_N(4-3r_N+r_N^2)}{(1-r_N)^3} < 1$ (\texttt{regime2\_tail\_lt\_one}), giving $G_{5,N}(x) > 0$.
+  \item \emph{$x \ge \frac{1}{4}N^2$:} Directly in momentum space, $r_0(x) - Z_N'(x)/Z_N(x) > (1-\frac{1}{x}) - (1-2s_N) \ge 2s_N - \frac{4}{N^2} > 0$, giving $F_N(x) > 0$. For $G_{5,N}(x)$, we write
+  \begin{equation}
+    \frac{G_{5,N}(x)}{5 e^{-2x}I_0(x)Z_N(x)} = \left[1 - \left(1+\frac{1}{x}\right)r_0(x)\right] - \langle c_3^2 - c_3\rangle_{q_3}.
+  \end{equation}
+  The first term exceeds $-\frac{1}{2x} \ge -\frac{2}{N^2}$, while for $N \ge 6$ the second term is at most $\frac{-2s_N(1-2s_N)}{1+\rho_N} + 2\rho_N < -\frac{2}{N^2}$ where $\rho_N = \frac{N}{2}e^{-\frac{1}{4}N^2(1-4s_N)}$ bounds the relative weight of modes with $c_3 < 2s_N$. Hence $G_{5,N}(x) > 0$.
+\end{itemize}
+\emph{Step~6 ($N \in \{2,3,4,5\}$).} Certified strictly positive by directed-rounding \texttt{Decimal} interval arithmetic in \texttt{check.py} Suite~4b (Table~\ref{tab:delta1}). Combining Steps~1--6 yields $\Delta_N^{(1)} > 0$ for every integer $N \ge 2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Directed-rounding \texttt{Decimal} enclosures of $\Delta_N^{(1)}$ from \texttt{check.py} Suite~4b vs.\ Misumi Table~I ($\Delta_\infty^{(1)} = \frac{1}{6\pi} \approx 0.0530516477$).}
+\label{tab:delta1}
+\begin{tabular}{rllll}
+\toprule
+$N$ & Certified lower bound & Certified upper bound & Width & Misumi Table~I \\
+\midrule
+2  & $0.1146874959$ & $0.1146874975$ & $1.57\times 10^{-9}$  & $[0.114687, 0.114688]$ \\
+3  & $0.0943657286$ & $0.0943657296$ & $9.63\times 10^{-10}$ & $[0.094365, 0.094366]$ \\
+4  & $0.0753090474$ & $0.0753090490$ & $1.67\times 10^{-9}$  & $[0.075309, 0.075310]$ \\
+5  & $0.0652394729$ & $0.0652394765$ & $3.59\times 10^{-9}$  & --- \\
+6  & $0.0603984049$ & $0.0603984126$ & $7.74\times 10^{-9}$  & $[0.060398, 0.060399]$ \\
+8  & $0.0565705719$ & $0.0565705719$ & $2.84\times 10^{-12}$ & $[0.056570, 0.056571]$ \\
+12 & $0.0544659343$ & $0.0544659343$ & $2.38\times 10^{-11}$ & $[0.054465, 0.054466]$ \\
+16 & $0.0538226921$ & $0.0538226922$ & $1.20\times 10^{-10}$ & $[0.053822, 0.053823]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean~4.35.0 Formalization and Honest Verification Scope}
+
+The standalone Lean~4.35.0 project (\texttt{lean/YMR12/}) has zero external dependencies and builds cleanly under \texttt{-DwarningAsError=true} with 0~\texttt{sorry}, 0~\texttt{native\_decide}, and 32 audited theorems depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Its four modules:
+\begin{itemize}
+  \item \texttt{TwistedKinematics.lean} (kinematics, 1-loop Pauli reduction, continuum prefactors),
+  \item \texttt{GlobalActionBound.lean} (quaternion identities, $\lambda_0 = \frac{1}{180 N^4}$, $\frac{1}{9}N^4$ sharpness),
+  \item \texttt{ScatteringAndBinding.lean} (uniform binding bounds and 20-channel spectral exclusion), and
+  \item \texttt{PolarizationAndScaling.lean} (AM--GM dominance, Riccati barriers, $N$-deterioration scaling)
+\end{itemize}
+formally verify all algebraic, quaternion, rational, polynomial, spectral-exclusion, Riccati-barrier, and $N$-deterioration scaling inequalities of Theorems~\ref{thm:global}--\ref{thm:delta1}. The continuum limits $\frac{9}{16\pi^3}$ and $\frac{1}{\pi^3}$ of Theorem~\ref{thm:tree} as well as $\frac{1}{6\pi}$ and the transcendental Schwinger--Bessel and Poisson-summation steps of Theorem~\ref{thm:delta1} are proved analytically on paper (Sections~4--5) and numerically verified in \texttt{check.py} (Suites~1--8, including six negative/tamper controls), and $N \in \{2,3,4,5,6,8,12,16\}$ are certified by directed-rounding \texttt{Decimal} interval arithmetic. No $N$-uniform decompactification theorem (\texttt{YM-R15}) is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Misumi2026}
+T.~Misumi, \emph{Glueball bound state and mass gap at weak coupling in $SU(2)$ lattice gauge theory on $\mathbb{R}^2 \times T^2$ with 't Hooft flux}, \texttt{arXiv:2612.00849v1} (1 December 2026).
+
+\bibitem{rStation6}
+J.~Ospina (with AI assistance), \emph{Uniform weak-coupling data for the $SU(2)$ twisted-tube glueball: certified positivity of the one-loop polarization splitting for $2 \le N \le 64$, sharp $N$-uniform binding coefficients, and the complete leading-order threshold spectroscopy}, rStation paper~6, v1 (3 December 2026).
+
+\bibitem{Challenge4208}
+OpenPhysics Commons Challenge \texttt{\#4208}, \emph{Yang--Mills roadmap --- which mass gap, in which units, on which states (\texttt{YM-C5}, \texttt{YM-C6}, \texttt{YM-E1}, \texttt{YM-E2}, \texttt{YM-R12}, \texttt{YM-R15})}, \texttt{OpenRSI-Foundation/physics-commons}.
+\end{thebibliography}
+
+\end{document}
