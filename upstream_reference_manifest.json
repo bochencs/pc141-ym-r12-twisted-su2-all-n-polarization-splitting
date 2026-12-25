@@ -30,21 +30,23 @@
       "eq_G1_G3": "One-loop polarization splitting Delta_N^(1) in Feynman gauge"
     }
   },
+  "prior_continuum_result": {
+    "citation": "J. Snippe, Computation of the one-loop Symanzik coefficients for the square action, Nucl. Phys. B 498 (1997) 347-396, eq. (147) (arXiv:hep-lat/9701002, Section 6.2, eq. (125); ref. [33] of arXiv:2612.00849v1), attributing a_0(A^+) - a_0(A^-) = -1/(6 pi^2) in units of m = 2 pi/(N_c L) = pi/L (N_c = 2) to P. van Baal's dimensional-regularization results, giving L(m_V - m_S)/g_0^2 -> pi/(6 pi^2) = 1/(6 pi)"
+  },
   "secondary_context": {
-    "citation": "rStation paper 6 (3 December 2026): certified Delta_N^(1) > 0 for 2 <= N <= 64, leaving N > 64 open and estimating Delta_inf ~ 0.05305 numerically",
+    "citation": "rStation paper 6 (3 December 2026): certified Delta_N^(1) > 0 for 2 <= N <= 64, leaving finite-N positivity for N > 64 open",
     "challenge_issue": "OpenRSI-Foundation/physics-commons#4208"
   },
   "new_results_certified_here": {
-    "exact_continuum_limit_delta1": "1 / (6 * pi) = 0.053051647697298445...",
-    "all_N_positivity_delta1": "Unconditional proof of Delta_N^(1) > 0 for EVERY integer N >= 2 (analytic for N >= 6, outward-rounded interval certified for N in {2,3,4,5} plus Table I check at N in {6,8,12,16})",
+    "all_N_positivity_delta1": "Unconditional proof of Delta_N^(1) > 0 for EVERY integer N >= 2 (analytic for N >= 6, outward-rounded interval certified for N in {2,3,4,5} plus Table I check at N in {6,8,12,16}), together with lattice Schwinger-Poisson-Bessel proof of convergence to the known continuum limit 1/(6 pi) at rate O(N^-2)",
     "explicit_lemma1_lemma2_constants": {"c_x": 45, "c_e_mixed": 25, "c_e_fiber": 45, "c_star": "1/180", "sharp_lower_ratio": "1/9"},
     "N_deterioration_laws": {
       "block_dimension": "3 N^2",
       "global_stiffness": "1 / (180 N^4)",
-      "compensated_gaussian_det": "exp(6 N^2 log N + O(N^2))",
-      "cutoff_radius_sq": "Omega(N^6 log N)",
+      "compensated_gaussian_det": "exp(12 N^2 log N + O(N^2))",
+      "cutoff_radius_sq": "Omega(N^{10} log N)",
       "eq82_coupling_ceiling": "O(exp(-C N^2 log N))",
-      "ideal_single_block_ceiling": "O(N^{-9/2} (log N)^{-3/2})"
+      "refactored_single_block_taylor_limit": "O(N^{-15} (log N)^{-3/2})"
     }
   }
 }

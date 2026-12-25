@@ -1,5 +1,5 @@
 === PC-141 / YM-R12 Pure-Stdlib Verification Suite ===
-Python 3.15.1 (isolated stdlib mode, __debug__=True)
+Python 3 (isolated stdlib mode, __debug__=True)
 
 [Suite 1] Global Action Bounds, Explicit Constants & N^4 Sharpness (Theorem 1)
   PASS: Exact quaternion bounds, explicit c_x=45, c_e=(25,45), lambda_0=1/(180 N^4),
@@ -51,4 +51,4 @@ Python 3.15.1 (isolated stdlib mode, __debug__=True)
   OK lean/YMR12/PolarizationAndScaling.lean (sha256:ce3b276d43b98bed...)
   PASS: Self-contained manifest and all 5 Lean source files verified (0 sorry, 0 native_decide).
 
-=== ALL 8 VERIFICATION SUITES PASSED (0 unverified claims, 10.24s) ===
+=== ALL 8 VERIFICATION SUITES PASSED (0 unverified claims) ===

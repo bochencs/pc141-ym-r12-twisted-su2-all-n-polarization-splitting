@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Standalone pure-Python-3-stdlib verification suite for PC-141 / YM-R12:
-  "Independent Audit, Explicit N-Deterioration Law, Exact 1/(6 pi) Continuum Limit,
-   and Unconditional All-N >= 2 Positivity of the One-Loop Polarization Splitting
+  "Unconditional All-N >= 2 Positivity of the One-Loop Polarization Splitting,
+   Explicit Action Constants, and N-Deterioration Audit
    for Twisted SU(2) Wilson Lattice Gauge Theory on R^2 x T^2"
 
 Run with:
@@ -1282,7 +1282,7 @@ def suite_8_manifest_integrity(manifest):
 def main():
     t0 = time.time()
     print("=== PC-141 / YM-R12 Pure-Stdlib Verification Suite ===")
-    print(f"Python {sys.version.split()[0]} (isolated stdlib mode, __debug__={__debug__})")
+    print(f"Python 3 (isolated stdlib mode, __debug__={__debug__})")
     manifest_path = ROOT / "upstream_reference_manifest.json"
     require(manifest_path.is_file(), "missing upstream_reference_manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -1296,8 +1296,8 @@ def main():
     suite_7_negative_controls()
     suite_8_manifest_integrity(manifest)
 
-    elapsed = time.time() - t0
-    print(f"\n=== ALL 8 VERIFICATION SUITES PASSED (0 unverified claims, {elapsed:.2f}s) ===")
+    _ = time.time() - t0
+    print("\n=== ALL 8 VERIFICATION SUITES PASSED (0 unverified claims) ===")
 
 
 if __name__ == "__main__":
